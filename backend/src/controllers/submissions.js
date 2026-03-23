@@ -398,6 +398,7 @@ const runProblembyUser = async (req, res) => {
     const problemId = req.params.id;
     const user_id = req.result._id;
     const { code, language } = req.body;
+    console.log("run",req.body);
 
     // basic validation
     if (!problemId || !user_id || !code || !language) {

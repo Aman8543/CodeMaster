@@ -29,11 +29,11 @@ const register = async (req,res)=>{
      }
 
      
-     const token =  jwt.sign({_id:user._id , emailId:emailId,role:user.role},process.env.JWT_KEY,{expiresIn: 60*60});
+     const token =  jwt.sign({_id:user._id , emailId:emailId,role:user.role},process.env.JWT_KEY,{expiresIn: 60*60*24*30});
      res.cookie("token", token, {
-  httpOnly: true,
-  sameSite: "lax",
-  maxAge: 60 * 60 * 1000
+  secure: true,        // REQUIRED for HTTPS
+  sameSite: "none",
+  maxAge: 60 * 60 * 1000*24*30
 });
      
      
@@ -72,11 +72,12 @@ const login = async (req,res)=>{
         if(!match)
             throw new Error("Invalid Credentials");
 
-        const token =  jwt.sign({_id:user._id , emailId:emailId,role:user.role},process.env.JWT_KEY,{expiresIn: 60*60});
+        const token =  jwt.sign({_id:user._id , emailId:emailId,role:user.role},process.env.JWT_KEY,{expiresIn: 60*60*24*30});
        res.cookie("token", token, {
   httpOnly: true,
-  sameSite: "lax",
-  maxAge: 60 * 60 * 1000
+  secure: true,        // REQUIRED for HTTPS
+  sameSite: "none",
+  maxAge: 60 * 60 * 1000*24*30
 });
         res.status(200).json({
             user:reply,
