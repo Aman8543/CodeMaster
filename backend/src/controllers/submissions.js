@@ -429,7 +429,7 @@ const runProblembyUser = async (req, res) => {
 
     // ✅ Step 3: wait + get final results (your fixed function)
     const finalResults = await submittoken(tokens);
-    console.log("final result",finalResults);
+    
 
     // optional: format response (clean for frontend)
     const formatted = finalResults.map((r, index) => ({
@@ -442,7 +442,7 @@ const runProblembyUser = async (req, res) => {
       time: r.time,
       memory: r.memory,
     }));
-
+    
     return res.status(200).json(formatted);
 
   } catch (err) {
