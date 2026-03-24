@@ -14,7 +14,7 @@ const problemschema=new Schema({
         type:String,
         enum:["array","linkedList","stack","queue","deque","hashMap","set",
   "heap","priorityQueue","tree","binaryTree","binarySearchTree",
-  "trie","graph","matrix",],
+  "trie","graph","matrix","string"],
         required:true
     },
     difficulty:{

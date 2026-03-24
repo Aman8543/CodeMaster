@@ -8,7 +8,9 @@ import { PlusCircle, X } from "lucide-react";
 const problemSchema = z.object({
   title: z.string().min(1, "Title is required"),
   description: z.string().min(1, "Description is required"),
-  tags: z.enum(["Array", "linkedList", "tree", "graph"]),
+  tags: z.enum(["array","linkedList","stack","queue","deque","hashMap","set",
+  "heap","priorityQueue","tree","binaryTree","binarySearchTree",
+  "trie","graph","matrix","string"]),
   difficulty: z.enum(["easy", "medium", "hard"]),
   visibleTestCases: z.array(
     z.object({
@@ -139,7 +141,7 @@ export function ProblemCreator() {
                 className="w-full px-4 py-2 text-gray-600 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
               >
                 <option value="">Select a tag</option>
-
+<option value="string">String</option>
 <option value="array">Array</option>
 <option value="linkedList">Linked List</option>
 <option value="stack">Stack</option>
