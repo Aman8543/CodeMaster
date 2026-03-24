@@ -35,11 +35,31 @@ export default function ContestPage() {
     fetchContests();
   }, []);
 
-  const group = {
-    live: contests.filter((c) => c.status === "live"),
-    upcoming: contests.filter((c) => c.status === "upcoming"),
-    past: contests.filter((c) => c.status === "past"),
-  };
+  // const group = {
+  //   live: contests.filter((c) => c.status === "live"),
+  //   upcoming: contests.filter((c) => c.status === "upcoming"),
+  //   past: contests.filter((c) => c.status === "past"),
+  // };
+
+  const now = new Date();
+
+const group = {
+  live: contests.filter((c) => {
+    const start = new Date(c.startTime);
+    const end = new Date(c.endTime);
+    return now >= start && now <= end;
+  }),
+
+  upcoming: contests.filter((c) => {
+    const start = new Date(c.startTime);
+    return now < start;
+  }),
+
+  past: contests.filter((c) => {
+    const end = new Date(c.endTime);
+    return now > end;
+  }),
+};
 
   const renderSection = (title, list, emptyMessage) => (
     <div className="mt-8 first:mt-0">
@@ -67,7 +87,7 @@ export default function ContestPage() {
               <div className="space-y-2 text-sm text-gray-600">
                 <div className="flex items-center gap-2">
                   <Calendar className="w-4 h-4 text-gray-400" />
-                  <span>Start:{formatUTC(contest.startTime)}</span>
+                  <span>Start: {formatUTC(contest.startTime)}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Clock className="w-4 h-4 text-gray-400" />
