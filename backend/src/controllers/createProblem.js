@@ -16,6 +16,7 @@ const createProblem = async (req, res) => {
     startCode,
     referenceSolution
   } = req.body;
+
   console.log("createproblem data :",req.body);
 
   try {
@@ -35,6 +36,7 @@ const createProblem = async (req, res) => {
       const submitResult = await submitBatch(submissions);
       const tokens = submitResult.map((val) => val.token);
 
+      console.log("tokens" , tokens);
       let tokenresult = [];
 
       // 2. Poll until results are ready
@@ -50,6 +52,7 @@ const createProblem = async (req, res) => {
         await wait(1000); // wait 1 sec before retry
       }
 
+      console.log("token result",tokenresult);
       // 3. Validate results
       for (const val of tokenresult) {
 
@@ -57,6 +60,7 @@ const createProblem = async (req, res) => {
 
         // compilation error
         if (val.compile_output) {
+          console.log("compilation error")
           return res.status(400).json({
             error: "Compilation error in reference solution",
             details: val.compile_output
@@ -65,6 +69,7 @@ const createProblem = async (req, res) => {
 
         // runtime error
         if (val.stderr) {
+          console.log("runtime error");
           return res.status(400).json({
             error: "Runtime error in reference solution",
             details: val.stderr
@@ -72,6 +77,7 @@ const createProblem = async (req, res) => {
         }
 
         // still not processed (edge case)
+        console.log("still not processed");
         if (val.status.id === 1 || val.status.id === 2) {
           return res.status(400).json({
             error: "Judge0 did not finish processing in time"
@@ -79,6 +85,7 @@ const createProblem = async (req, res) => {
         }
 
         // wrong answer
+        console.log("wrong answered");
         if (val.status.id !== 3) {
           return res.status(400).json({
             error: "Reference solution failed on test case",
@@ -90,6 +97,7 @@ const createProblem = async (req, res) => {
       }
     }
 
+    console.log("process to save ");
     // 4. Save problem
     const userProblem = await Problem.create({
       title,
@@ -104,6 +112,7 @@ const createProblem = async (req, res) => {
     });
 
   
+    console.log("problems saved");
 
     res.status(201).json({
       message: "Problem saved successfully"
