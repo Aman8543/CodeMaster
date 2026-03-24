@@ -100,7 +100,7 @@ const createProblem = async (req, res) => {
       hiddenTestCases,
       startCode,
       referenceSolution,
-      problemCreator: req.result._id
+      // problemCreator: req.result._id
     });
 
   

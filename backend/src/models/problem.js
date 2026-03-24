@@ -75,12 +75,12 @@ const problemschema=new Schema({
                 required:true
             }
         }
-    ],
-    problemCreator:{
-        type: Schema.Types.ObjectId,
-        ref:'user',
-        required:true
-    }
+    ]
+    // problemCreator:{
+    //     type: Schema.Types.ObjectId,
+    //     ref:'user',
+    //     required:true
+    // }
 })
 
 
