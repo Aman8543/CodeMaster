@@ -14,11 +14,7 @@ contestRouter.post("/create",adminmiddleware, async (req, res) => {
       console.log("creae contest",req.body);
         const { title, startTime, endTime, problems } = req.body;
 
-        const st = new Date(startTime); // automatically treated as local time
-const utcTimestart = st.toISOString(); 
-
-const et= new Date(endTime); // automatically treated as local time
-const utcTimeEnd = et.toISOString(); 
+     
 
         if (!title || !startTime || !endTime || !problems?.length) {
             return res.status(400).json({ message: "Missing fields" });
@@ -26,8 +22,8 @@ const utcTimeEnd = et.toISOString();
 
         const contest = await Contest.create({
             title,
-            startTime:utcTimestart,
-            endTime:utcTimeEnd,
+            startTime: new Date(startTime),
+            endTime: new Date(endTime),
             problems
         });
 
