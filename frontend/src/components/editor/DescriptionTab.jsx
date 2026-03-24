@@ -30,9 +30,29 @@ const DescriptionTab = ({ problem }) => {
             <div key={index} className="bg-gray-50 border border-gray-200 p-4 rounded-lg">
               <h4 className="font-semibold text-gray-800 mb-2">Example {index + 1}:</h4>
               <div className="space-y-2 text-sm font-mono text-gray-700">
-                <div><span className="font-medium text-gray-900">Input:</span> {example.input}</div>
+                {/* <div><span className="font-medium text-gray-900">Input:</span > <pre></pre> {example.input}</div>
                 <div><span className="font-medium text-gray-900">Output:</span> {example.output}</div>
-                <div><span className="font-medium text-gray-900">Explanation:</span> {example.explanation}</div>
+    
+                <div><span className="font-medium text-gray-900">Explanation:</span> {example.explanation}</div> */}
+
+                <div>
+  <span className="font-medium text-gray-900">Input:</span>
+  <pre className="bg-gray-900 text-gray-600 p-2 rounded mt-1">
+    {example.input}
+  </pre>
+</div>
+
+<div>
+  <span className="font-medium text-gray-900">Output:</span>
+  <pre className="bg-gray-900 text-gray-600 p-2 rounded mt-1">
+    {example.output}
+  </pre>
+</div>
+
+<div>
+  <span className="font-medium text-gray-900">Explanation:</span>
+  <p className="mt-1 text-gray-600">{example.explanation}</p>
+</div>
               </div>
             </div>
           ))}
