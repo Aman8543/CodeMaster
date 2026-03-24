@@ -410,7 +410,7 @@ export default function ContestRoom() {
   const [date, startTimeWithMs] = new Date(contest.startTime).toISOString().split("T");
 const startTime = startTimeWithMs.split(".")[0];
 
-const [endDate, endTimeWithMs] = new Date(contest.startTime).toISOString().split("T");
+const [endDate, endTimeWithMs] = new Date(contest.endTime).toISOString().split("T");
 const endTime = endTimeWithMs.split(".")[0];
 
 
