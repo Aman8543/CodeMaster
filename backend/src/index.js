@@ -16,13 +16,14 @@ const cors = require("cors")
 const Airouter = require("./routes/aiRoot")
 const videoRouter = require("./routes/videoInsertion");
 const contestRouter = require("./routes/contestCreation");
-app.use(express.json());
-app.use(cookieParser());
 
 app.use(cors({
     origin: ['http://localhost:5173',"https://codemaster-peach.vercel.app"],
     credentials: true 
 }))
+
+app.use(express.json());
+app.use(cookieParser());
 
 app.use("/auth",authRouter);
 app.use("/problem",problemRouter);
