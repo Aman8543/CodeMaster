@@ -44,7 +44,7 @@ const ProfilePage = () => {
     <div className="min-h-screen bg-gray-50 py-8">
       <div className="max-w-7xl mx-auto px-4">
         {/* Header */}
-        <>{user?.role === "admin"?<NavLink to="/admin" className="text-3xl font-bold ml-1 text-black  mb-2" >Admin <span className="text-3xl font-bold ml-1 text-gray-600 mb-2">Profile</span></NavLink>:<></>}</>
+        <>{user?.role === "admin"?<NavLink to="/admin" className="text-3xl font-bold ml-1 text-black  mb-2" >Admin <span className="text-3xl font-bold ml-1 text-gray-600 mb-2">Profile</span></NavLink>:<span className="text-3xl font-bold ml-1 text-gray-600 mb-2">Profile</span>}</>
         
         <p className="text-gray-600 mb-8">Your coding journey at a glance</p>
 
