@@ -75,7 +75,7 @@ const group = {
               key={contest._id}
               className="bg-white rounded-xl shadow-sm border border-gray-200 p-5 hover:shadow-md transition cursor-pointer group"
               onClick={() =>{
-                if(title==="Live Now" || title==="Past" ){
+                if (group.live.includes(contest) || group.past.includes(contest)){
                   navigate(`/contest/${contest._id}`)
                 }
                 
