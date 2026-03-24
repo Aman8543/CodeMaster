@@ -14,7 +14,7 @@ contestRouter.post("/create",adminmiddleware, async (req, res) => {
       console.log("creae contest",req.body);
         const { title, startTime, endTime, problems } = req.body;
 
-     
+        console.log("starttime and endtime",startTime," ",endTime);
 
         if (!title || !startTime || !endTime || !problems?.length) {
             return res.status(400).json({ message: "Missing fields" });

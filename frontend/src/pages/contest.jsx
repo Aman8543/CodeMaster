@@ -42,21 +42,26 @@ export default function ContestPage() {
   //   past: contests.filter((c) => c.status === "past"),
   // };
 
- const nowIST = new Date().toLocaleString("en-IN", {//indian standered timeing
-  timeZone: "Asia/Kolkata"
-});
- console.log("nowIST",nowIST);
+const now = Date.now() + 19800000 ; // ✅ number
+console.log("now",now);
 const group = {
   live: contests.filter((c) => {
-    return nowIST >= c.startTime && nowIST <= c.endTime;
+    const start = new Date(c.startTime).getTime();
+    const end = new Date(c.endTime).getTime();
+    console.log("live","start",start,"end",end);
+    return now >= start && now <= end;
   }),
 
   upcoming: contests.filter((c) => {
-    return nowIST < c.startTime;
+    const start = new Date(c.startTime).getTime();
+    console.log("upcoming","start",start);
+    return now < start;
   }),
 
   past: contests.filter((c) => {
-    return nowIST > c.endTime;
+    const end = new Date(c.endTime).getTime();
+    console.log("past","end",end);
+    return now > end;
   }),
 };
 
