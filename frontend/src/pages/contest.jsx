@@ -4,11 +4,11 @@ import { useNavigate } from "react-router-dom";
 import { Calendar, Clock, Users } from "lucide-react"; // optional icons
 //inputTime = "2026-03-22T15:30";
 
-const formatIST = (time) => {
+const formatUTC = (time) => {
   return new Date(time).toLocaleString("en-IN", {
-    timeZone: "Asia/Kolkata",
+    timeZone: "UTC", // ✅ IMPORTANT
     day: "numeric",
-    month: "numeric",
+    month: "short",
     year: "numeric",
     hour: "numeric",
     minute: "numeric",
@@ -67,11 +67,11 @@ export default function ContestPage() {
               <div className="space-y-2 text-sm text-gray-600">
                 <div className="flex items-center gap-2">
                   <Calendar className="w-4 h-4 text-gray-400" />
-                  <span>Start: {new Date(contest.startTime).toLocaleString()}</span>
+                  <span>Start:{formatUTC(contest.startTime)}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Clock className="w-4 h-4 text-gray-400" />
-                  <span>End: {new Date(contest.endTime).toLocaleString()}</span>
+                  <span>End: {formatUTC(contest.endTime)}</span>
                 </div>
                 {contest.participantCount !== undefined && (
                   <div className="flex items-center gap-2">
