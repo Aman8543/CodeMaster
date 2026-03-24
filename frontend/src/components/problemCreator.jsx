@@ -139,10 +139,25 @@ export function ProblemCreator() {
                 className="w-full px-4 py-2 text-gray-600 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
               >
                 <option value="">Select a tag</option>
-                <option value="Array">Array</option>
-                <option value="linkedList">Linked List</option>
-                <option value="tree">Tree</option>
-                <option value="graph">Graph</option>
+
+<option value="array">Array</option>
+<option value="linkedList">Linked List</option>
+<option value="stack">Stack</option>
+<option value="queue">Queue</option>
+<option value="deque">Deque</option>
+<option value="hashMap">Hash Map</option>
+<option value="set">Set</option>
+
+<option value="heap">Heap</option>
+<option value="priorityQueue">Priority Queue</option>
+
+<option value="tree">Tree</option>
+<option value="binaryTree">Binary Tree</option>
+<option value="binarySearchTree">Binary Search Tree</option>
+
+<option value="trie">Trie</option>
+<option value="graph">Graph</option>
+<option value="matrix">Matrix</option>
               </select>
               {errors.tags && <p className="text-red-500 text-sm mt-1">{errors.tags.message}</p>}
             </div>

@@ -12,7 +12,9 @@ const problemschema=new Schema({
     },
     tags:{
         type:String,
-        enum:["Array","linkedList","tree","graph"],
+        enum:["array","linkedList","stack","queue","deque","hashMap","set",
+  "heap","priorityQueue","tree","binaryTree","binarySearchTree",
+  "trie","graph","matrix",],
         required:true
     },
     difficulty:{
