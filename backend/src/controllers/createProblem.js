@@ -16,6 +16,7 @@ const createProblem = async (req, res) => {
     startCode,
     referenceSolution
   } = req.body;
+  console.log("createproblem data :",req.body);
 
   try {
     for (const { language, completeCode } of referenceSolution) {
