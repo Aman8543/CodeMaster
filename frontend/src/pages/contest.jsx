@@ -42,23 +42,19 @@ export default function ContestPage() {
   //   past: contests.filter((c) => c.status === "past"),
   // };
 
-  const now = Date.now(); 
-
+ const nowISO = new Date().toISOString();
+ console.log("nowISO",nowISO);
 const group = {
   live: contests.filter((c) => {
-    const start = new Date(c.startTime);
-    const end = new Date(c.endTime);
-    return now >= start && now <= end;
+    return nowISO >= c.startTime && nowISO <= c.endTime;
   }),
 
   upcoming: contests.filter((c) => {
-    const start = new Date(c.startTime);
-    return now < start;
+    return nowISO < c.startTime;
   }),
 
   past: contests.filter((c) => {
-    const end = new Date(c.endTime);
-    return now > end;
+    return nowISO > c.endTime;
   }),
 };
 
