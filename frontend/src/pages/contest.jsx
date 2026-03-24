@@ -25,6 +25,7 @@ export default function ContestPage() {
     const fetchContests = async () => {
       try {
         const res = await axiosClient.get("/contest/getAllContest");
+        console.log("contest",res.data);
         setContests(res.data);
       } catch (err) {
         console.error("Failed to fetch contests", err);
