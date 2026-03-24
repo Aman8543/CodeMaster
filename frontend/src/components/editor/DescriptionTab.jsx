@@ -37,21 +37,21 @@ const DescriptionTab = ({ problem }) => {
 
                 <div>
   <span className="font-medium text-gray-900">Input:</span>
-  <pre className="bg-gray-900 text-gray-600 p-2 rounded mt-1">
+  <pre className=" text-gray-800 p-2 rounded mt-1">
     {example.input}
   </pre>
 </div>
 
 <div>
   <span className="font-medium text-gray-900">Output:</span>
-  <pre className="bg-gray-900 text-gray-600 p-2 rounded mt-1">
+  <pre className=" text-gray-800 p-2 rounded mt-1">
     {example.output}
   </pre>
 </div>
 
 <div>
   <span className="font-medium text-gray-900">Explanation:</span>
-  <p className="mt-1 text-gray-600">{example.explanation}</p>
+  <p className="mt-1 text-gray-800">{example.explanation}</p>
 </div>
               </div>
             </div>
