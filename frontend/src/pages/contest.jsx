@@ -66,14 +66,13 @@ export default function ContestPage() {
               </h3>
               <div className="space-y-2 text-sm text-gray-600">
                 <div className="flex items-center gap-2">
-  <Calendar className="w-4 h-4 text-gray-400" />
-  <span>Start: {formatIST(contest.startTime)}</span>
-</div>
-
-<div className="flex items-center gap-2">
-  <Clock className="w-4 h-4 text-gray-400" />
-  <span>End: {formatIST(contest.endTime)}</span>
-</div>
+                  <Calendar className="w-4 h-4 text-gray-400" />
+                  <span>Start: {new Date(contest.startTime).toLocaleString()}</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Clock className="w-4 h-4 text-gray-400" />
+                  <span>End: {new Date(contest.endTime).toLocaleString()}</span>
+                </div>
                 {contest.participantCount !== undefined && (
                   <div className="flex items-center gap-2">
                     <Users className="w-4 h-4 text-gray-400" />
