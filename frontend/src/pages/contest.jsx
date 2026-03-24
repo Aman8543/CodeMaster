@@ -41,7 +41,7 @@ export default function ContestPage() {
   //   past: contests.filter((c) => c.status === "past"),
   // };
 
-  const now = new Date();
+  const now = Date.now(); 
 
 const group = {
   live: contests.filter((c) => {
