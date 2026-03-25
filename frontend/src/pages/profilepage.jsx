@@ -62,10 +62,10 @@ const ProfilePage = () => {
               </h2>
               <p className="text-sm text-gray-500 mt-1">{user.emailId}</p>
               
-              <button className="mt-6 w-full flex items-center justify-center gap-2 px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition">
+              {/* <button className="mt-6 w-full flex items-center justify-center gap-2 px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition">
                 <Edit2 size={18} />
                 Edit Profile
-              </button>
+              </button> */}
             </div>
           </div>
 
