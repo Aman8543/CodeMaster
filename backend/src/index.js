@@ -17,10 +17,17 @@ const Airouter = require("./routes/aiRoot")
 const videoRouter = require("./routes/videoInsertion");
 const contestRouter = require("./routes/contestCreation");
 
+// app.use(cors({
+//     origin: ['http://localhost:5173',"https://codemaster-peach.vercel.app"],
+//     credentials: true 
+// }))
+
 app.use(cors({
-    origin: ['http://localhost:5173',"https://codemaster-peach.vercel.app"],
-    credentials: true 
-}))
+    origin: "https://codemaster-peach.vercel.app",
+    credentials: true,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"]
+}));
 
 app.use(express.json());
 app.use(cookieParser());
